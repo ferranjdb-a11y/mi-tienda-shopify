@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Tienda</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333; background: #f9f9f9; }
+    nav { background: #1a1a2e; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+    .logo { color: #e94560; font-size: 1.8rem; font-weight: 700; }
+    .nav-links { display: flex; gap: 25px; list-style: none; }
+    .nav-links a { color: #fff; text-decoration: none; }
+    .nav-links a:hover { color: #e94560; }
+    .cart-btn { background: #e94560; color: white; border: none; padding: 10px 20px; border-radius: 25px; cursor: pointer; font-weight: 600; }
+    .hero { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); color: white; text-align: center; padding: 100px 20px; }
+    .hero h1 { font-size: 3rem; margin-bottom: 20px; }
+    .hero h1 span { color: #e94560; }
+    .hero p { font-size: 1.2rem; margin-bottom: 35px; opacity: 0.85; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .hero-btn { background: #e94560; color: white; border: none; padding: 15px 40px; border-radius: 30px; font-size: 1.1rem; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; }
+    .banner { background: #e94560; color: white; text-align: center; padding: 12px; font-size: 0.95rem; font-weight: 600; }
+    .section-title { text-align: center; padding: 50px 20px 30px; font-size: 2rem; font-weight: 700; color: #1a1a2e; }
+    .section-title span { color: #e94560; }
+    .categories { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; padding: 0 40px 50px; }
+    .category-card { background: #1a1a2e; color: white; border-radius: 15px; padding: 30px 40px; text-align: center; cursor: pointer; transition: transform 0.3s; min-width: 160px; }
+    .category-card:hover { transform: translateY(-8px); }
+    .category-card .icon { font-size: 2.5rem; margin-bottom: 10px; }
+    .products-section { background: #fff; padding: 20px 40px 60px; }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+    .product-card { background: #fff; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); overflow: hidden; transition: transform 0.3s; }
+    .product-card:hover { transform: translateY(-5px); }
+    .product-img { width: 100%; height: 220px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; font-size: 4rem; }
+    .product-info { padding: 20px; }
+    .product-badge { background: #e94560; color: white; font-size: 0.75rem; padding: 3px 10px; border-radius: 20px; display: inline-block; margin-bottom: 10px; font-weight: 600; }
+    .product-name { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: #1a1a2e; }
+    .product-desc { font-size: 0.85rem; color: #666; margin-bottom: 15px; line-height: 1.5; }
+    .product-footer { display: flex; justify-content: space-between; align-items: center; }
+    .product-price { font-size: 1.4rem; font-weight: 800; color: #e94560; }
+    .product-price .old-price { font-size: 0.85rem; color: #999; text-decoration: line-through; display: block; font-weight: 400; }
+    .add-to-cart { background: #1a1a2e; color: white; border: none; padding: 10px 18px; border-radius: 25px; cursor: pointer; font-size: 0.85rem; font-weight: 600; }
+    .add-to-cart:hover { background: #e94560; }
+    .promo-section { background: linear-gradient(135deg, #e94560, #c73652); color: white; text-align: center; padding: 70px 20px; }
+    .promo-section h2 { font-size: 2.5rem; margin-bottom: 15px; }
+    .promo-section p { font-size: 1.1rem; margin-bottom: 30px; opacity: 0.9; }
+    .promo-btn { background: white; color: #e94560; border: none; padding: 14px 40px; border-radius: 30px; font-size: 1rem; font-weight: 700; cursor: pointer; }
+    footer { background: #1a1a2e; color: #aaa; text-align: center; padding: 40px 20px; }
+    footer .footer-links { display: flex; justify-content: center; gap: 30px; margin-bottom: 20px; flex-wrap: wrap; }
+    footer a { color: #aaa; text-decoration: none; font-size: 0.9rem; }
+    footer a:hover { color: #e94560; }
+  </style>
+</head>
+<body>
+  <div class="banner">ENVIO GRATIS en pedidos mayores de $500 | Codigo: BIENVENIDO10 para 10% OFF</div>
+  <nav>
+    <div class="logo">MiTienda</div>
+    <ul class="nav-links">
+      <li><a href="#">Inicio</a></li>
+      <li><a href="#">Productos</a></li>
+      <li><a href="#">Ofertas</a></li>
+      <li><a href="#">Contacto</a></li>
+    </ul>
+    <button class="cart-btn">Carrito (0)</button>
+  </nav>
+  <section class="hero">
+    <h1>Bienvenido a <span>MiTienda</span></h1>
+    <p>Descubre los mejores productos con la mejor calidad y los precios mas competitivos.</p>
+    <a href="#productos" class="hero-btn">Ver Productos</a>
+  </section>
+  <h2 class="section-title">Explora por <span>Categorias</span></h2>
+  <div class="categories">
+    <div class="category-card"><div class="icon">Ropa</div></div>
+    <div class="category-card"><div class="icon">Tecnologia</div></div>
+    <div class="category-card"><div class="icon">Hogar</div></div>
+    <div class="category-card"><div class="icon">Belleza</div></div>
+    <div class="category-card"><div class="icon">Deportes</div></div>
+    <div class="category-card"><div class="icon">Gaming</div></div>
+  </div>
+  <section class="products-section" id="productos">
+    <h2 class="section-title">Productos <span>Destacados</span></h2>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-img">Producto 1</div>
+        <div class="product-info">
+          <span class="product-badge">Mas vendido</span>
+          <div class="product-name">Sneakers Premium</div>
+          <div class="product-desc">Zapatillas de alta calidad con suela antideslizante y diseno moderno.</div>
+          <div class="product-footer">
+            <div class="product-price"><span class="old-price">$1,200</span>$899</div>
+            <button class="add-to-cart">+ Agregar</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%)">Producto 2</div>
+        <div class="product-info">
+          <span class="product-badge">Oferta</span>
+          <div class="product-name">Smartwatch Pro</div>
+          <div class="product-desc">Reloj inteligente con monitor cardiaco, GPS y resistencia al agua.</div>
+          <div class="product-footer">
+            <div class="product-price"><span class="old-price">$2,500</span>$1,799</div>
+            <button class="add-to-cart">+ Agregar</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)">Producto 3</div>
+        <div class="product-info">
+          <span class="product-badge">Nuevo</span>
+          <div class="product-name">Audifonos Bluetooth</div>
+          <div class="product-desc">Sonido envolvente con cancelacion de ruido activa y bateria de 30h.</div>
+          <div class="product-footer">
+            <div class="product-price"><span class="old-price">$1,800</span>$1,299</div>
+            <button class="add-to-cart">+ Agregar</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)">Producto 4</div>
+        <div class="product-info">
+          <span class="product-badge">Top rated</span>
+          <div class="product-name">Mochila Laptop 15</div>
+          <div class="product-desc">Diseno ergonomico con compartimentos multiples y carga USB.</div>
+          <div class="product-footer">
+            <div class="product-price"><span class="old-price">$850</span>$599</div>
+            <button class="add-to-cart">+ Agregar</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%)">Producto 5</div>
+        <div class="product-info">
+          <span class="product-badge">Trending</span>
+          <div class="product-name">Lentes UV Premium</div>
+          <div class="product-desc">Proteccion UV400, diseno unisex y montura de acetato de alta calidad.</div>
+          <div class="product-footer">
+            <div class="product-price"><span class="old-price">$650</span>$449</div>
+            <button class="add-to-cart">+ Agregar</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)">Producto 6</div>
+        <div class="product-info">
+          <span class="product-badge">Premium</span>
+          <div class="product-name">Perfume Luxury 100ml</div>
+          <div class="product-desc">Fragancia exclusiva con notas florales y amaderadas de larga duracion.</div>
+          <div class="product-footer">
+            <div class="product-price"><span class="old-price">$1,100</span>$799</div>
+            <button class="add-to-cart">+ Agregar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="promo-section">
+    <h2>Ofertas Especiales</h2>
+    <p>Registrate y obtiene 10% de descuento en tu primera compra.</p>
+    <button class="promo-btn">Ver todas las ofertas</button>
+  </section>
+  <footer>
+    <div class="footer-links">
+      <a href="#">Inicio</a>
+      <a href="#">Productos</a>
+      <a href="#">Sobre Nosotros</a>
+      <a href="#">Politica de Privacidad</a>
+      <a href="#">Contacto</a>
+    </div>
+    <p>2026 MiTienda. Todos los derechos reservados.</p>
+  </footer>
+</body>
+</html>
